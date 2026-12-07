@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: release-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # Forks and a repository without the secret skip publishing instead of failing.
+      - name: Check for the npm token
+        id: npm
+        run: echo "ready=${{ secrets.NPM_TOKEN != '' }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.npm.outputs.ready == 'true'
+
+      - uses: pnpm/action-setup@v4
+        if: steps.npm.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.npm.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+        if: steps.npm.outputs.ready == 'true'
+
+      - name: Open release PR or publish to npm
+        if: steps.npm.outputs.ready == 'true'
+        uses: changesets/action@v1
+        with:
+          publish: pnpm release
+          commit: 'chore: release'
+          title: 'chore: release'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

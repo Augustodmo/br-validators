@@ -1,0 +1,75 @@
+{
+  "name": "@augustodmo/br-validators",
+  "version": "0.1.0",
+  "description": "Validação e formatação de documentos e dados brasileiros: CPF, CNPJ (incluindo o novo alfanumérico), CEP, telefone e chaves Pix.",
+  "keywords": [
+    "cpf",
+    "cnpj",
+    "cnpj-alfanumerico",
+    "cep",
+    "pix",
+    "telefone",
+    "validacao",
+    "brasil",
+    "typescript"
+  ],
+  "author": "Augusto Eduardo <augustoedev@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/augustodmo/br-validators.git"
+  },
+  "bugs": "https://github.com/augustodmo/br-validators/issues",
+  "homepage": "https://github.com/augustodmo/br-validators#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "check-exports": "attw --pack . --ignore-rules cjs-resolves-to-esm",
+    "changeset": "changeset",
+    "release": "pnpm build && changeset publish"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@biomejs/biome": "^2.6.2",
+    "@changesets/cli": "^3.0.3",
+    "@types/node": "^26.6.5",
+    "@vitest/coverage-v8": "^5.0.5",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.5"
+  }
+}
